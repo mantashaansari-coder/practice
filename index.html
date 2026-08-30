@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Bloom & Blossom | World of Flowers</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        :root {
+            --primary: #e91e63;
+            --secondary: #ff80ab;
+            --dark: #2d1b2e;
+            --light: #fff8fb;
+            --white: #ffffff;
+            --text: #444;
+            --shadow: 0 8px 25px rgba(0,0,0,0.12);
+        }
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: var(--light);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        /* NAVBAR */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: auto;
+            height: 70px;
+            padding: 0 25px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .logo span {
+            color: #43a047;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .theme-btn {
+            border: none;
+            background: var(--dark);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 18px;
+        }
+
+        /* HERO */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding: 100px 20px 50px;
+
+            background:
+                linear-gradient(
+                    rgba(30, 0, 20, 0.5),
+                    rgba(30, 0, 20, 0.5)
+                ),
+                url("https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=1800&q=85")
+                center/cover;
+        }
+
+        .hero-content {
+            max-width: 850px;
+            animation: fadeUp 1.2s ease;
+        }
+
+        .hero h1 {
+            font-size: clamp(45px, 8vw, 85px);
+            margin-bottom: 15px;
+            line-height: 1.05;
+        }
+
+        .hero h1 span {
+            color: #ffb6d0;
+        }
+
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            background: var(--primary);
+            color: white;
+            font-weight: bold;
+            transition: 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            background: #c2185b;
+            box-shadow: 0 8px 20px rgba(233,30,99,0.35);
+        }
+
+        /* GENERAL */
+        section {
+            padding: 90px 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 42px;
+            color: var(--dark);
+            margin-bottom: 10px;
+        }
+
+        .section-title p {
+            max-width: 650px;
+            margin: auto;
+        }
+
+        /* ABOUT */
+        .about {
+            max-width: 1100px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-img {
+            width: 100%;
+            height: 450px;
+            object-fit: cover;
+            border-radius: 25px;
+            box-shadow: var(--shadow);
+        }
+
+        .about-text h3 {
+            font-size: 34px;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .about-text p {
+            margin-bottom: 15px;
+        }
+
+        /* SEARCH */
+        .search-box {
+            max-width: 600px;
+            margin: 0 auto 40px;
+            display: flex;
+        }
+
+        .search-box input {
+            flex: 1;
+            padding: 16px 20px;
+            border: 2px solid #eee;
+            border-radius: 30px 0 0 30px;
+            outline: none;
+            font-size: 16px;
+        }
+
+        .search-box button {
+            padding: 0 25px;
+            border: none;
+            background: var(--primary);
+            color: white;
+            border-radius: 0 30px 30px 0;
+            cursor: pointer;
+        }
+
+        /* FLOWER CARDS */
+        .flowers {
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .flower-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .flower-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: 0.4s;
+        }
+
+        .flower-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .flower-card img {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .flower-info {
+            padding: 25px;
+        }
+
+        .flower-info h3 {
+            font-size: 25px;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+
+        .flower-type {
+            display: inline-block;
+            background: #ffe3ed;
+            color: #c2185b;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+
+        .read-more {
+            margin-top: 15px;
+            background: transparent;
+            border: none;
+            color: var(--primary);
+            font-weight: bold;
+            cursor: pointer;
+            padding: 0;
+        }
+
+        /* FLOWER TYPES */
+        .types-section {
+            background: #fff0f6;
+        }
+
+        .types {
+            max-width: 1100px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .type-box {
+            background: white;
+            padding: 30px 20px;
+            text-align: center;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            transition: 0.3s;
+        }
+
+        .type-box:hover {
+            transform: scale(1.05);
+        }
+
+        .type-icon {
+            font-size: 45px;
+            margin-bottom: 10px;
+        }
+
+        .type-box h3 {
+            color: var(--dark);
+            margin-bottom: 8px;
+        }
+
+        /* FACTS */
+        .facts {
+            max-width: 1100px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .fact {
+            text-align: center;
+            padding: 35px;
+            border-radius: 20px;
+            background: linear-gradient(135deg, #fce4ec, #fff);
+            box-shadow: var(--shadow);
+        }
+
+        .fact h3 {
+            font-size: 40px;
+            color: var(--primary);
+        }
+
+        /* QUOTE */
+        .quote {
+            background:
+                linear-gradient(
+                    rgba(60,0,30,.6),
+                    rgba(60,0,30,.6)
+                ),
+                url("https://images.unsplash.com/photo-1527061011665-3652c757a4d4?auto=format&fit=crop&w=1600&q=85")
+                center/cover fixed;
+
+            color: white;
+            text-align: center;
+        }
+
+        .quote h2 {
+            max-width: 800px;
+            margin: auto;
+            font-size: 38px;
+            font-style: italic;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #241523;
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        footer h2 {
+            color: #ff80ab;
+            margin-bottom: 10px;
+        }
+
+        footer p {
+            opacity: .8;
+        }
+
+        /* MODAL */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 2000;
+            background: rgba(0,0,0,.7);
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-content {
+            max-width: 600px;
+            width: 100%;
+            background: white;
+            padding: 35px;
+            border-radius: 25px;
+            position: relative;
+            animation: zoomIn .3s ease;
+        }
+
+        .close {
+            position: absolute;
+            right: 20px;
+            top: 15px;
+            font-size: 30px;
+            cursor: pointer;
+            color: #555;
+        }
+
+        .modal-content h2 {
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        /* DARK MODE */
+        body.dark {
+            --light: #171217;
+            --dark: #fff;
+            --text: #ddd;
+            --white: #222;
+            background: #171217;
+            color: #ddd;
+        }
+
+        body.dark nav {
+            background: rgba(35,25,35,.95);
+        }
+
+        body.dark .nav-links a {
+            color: white;
+        }
+
+        body.dark .flower-card,
+        body.dark .type-box,
+        body.dark .modal-content {
+            background: #292029;
+            color: #ddd;
+        }
+
+        body.dark .section-title h2,
+        body.dark .type-box h3 {
+            color: white;
+        }
+
+        body.dark .types-section {
+            background: #211a21;
+        }
+
+        /* ANIMATIONS */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes zoomIn {
+            from {
+                opacity: 0;
+                transform: scale(.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 900px) {
+            .flower-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .types {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .about {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 650px) {
+            .nav-links {
+                display: none;
+            }
+
+            .flower-grid,
+            .facts {
+                grid-template-columns: 1fr;
+            }
+
+            .types {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .hero h1 {
+                font-size: 50px;
+            }
+
+            .section-title h2 {
+                font-size: 32px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">Bloom<span> & Blossom</span> 🌸</div>
+
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#flowers">Flowers</a></li>
+                <li><a href="#types">Types</a></li>
+                <li><a href="#facts">Facts</a></li>
+            </ul>
+
+            <button class="theme-btn" onclick="toggleTheme()" id="themeButton">
+                🌙
+            </button>
+        </div>
+    </nav>
+
+
+    <!-- HERO -->
+    <header class="hero" id="home">
+        <div class="hero-content">
+            <h1>The Beautiful World of <span>Flowers</span></h1>
+
+            <p>
+                Discover the colors, beauty, meanings and fascinating
+                varieties of flowers from around the world.
+            </p>
+
+            <a href="#flowers" class="btn">Explore Flowers 🌷</a>
+        </div>
+    </header>
+
+
+    <!-- ABOUT -->
+    <section id="about">
+        <div class="section-title">
+            <h2>About Flowers</h2>
+            <p>
+                Flowers are one of nature's most beautiful creations.
+                They bring color, fragrance and life to our world.
+            </p>
+        </div>
+
+        <div class="about">
+
+            <img
+                class="about-img"
+                src="https://images.unsplash.com/photo-1462275646964-a0e3386b89fa?auto=format&fit=crop&w=1000&q=85"
+                alt="Beautiful flowers"
+            >
+
+            <div class="about-text">
+                <h3>Nature's Colorful Language</h3>
+
+                <p>
+                    Flowers are the reproductive structures of flowering
+                    plants. They attract pollinators such as bees,
+                    butterflies and birds.
+                </p>
+
+                <p>
+                    Throughout history, flowers have also been used to
+                    express love, friendship, sympathy, celebration and
+                    remembrance.
+                </p>
+
+                <p>
+                    From elegant roses to bright sunflowers, every flower
+                    has its own unique appearance, fragrance and story.
+                </p>
+
+                <a href="#types" class="btn">Discover Types</a>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- FLOWERS -->
+    <section id="flowers">
+
+        <div class="section-title">
+            <h2>Popular Flowers</h2>
+            <p>
+                Explore some of the world's most popular and beautiful flowers.
+            </p>
+        </div>
+
+        <div class="search-box">
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search for a flower..."
+                onkeyup="searchFlowers()"
+            >
+
+            <button onclick="searchFlowers()">🔍 Search</button>
+        </div>
+
+        <div class="flowers">
+
+            <div class="flower-grid" id="flowerGrid">
+
+                <!-- ROSE -->
+                <article class="flower-card" data-name="rose">
+                    <img
+                        src="https://images.unsplash.com/photo-1496062031456-07b8f162a322?auto=format&fit=crop&w=900&q=85"
+                        alt="Red Rose"
+                    >
+
+                    <div class="flower-info">
+                        <span class="flower-type">Shrub Flower</span>
+                        <h3>🌹 Rose</h3>
+
+                        <p>
+                            Roses are famous for their beauty, fragrance
+                            and association with love and romance.
+                        </p>
+
+                        <button
+                            class="read-more"
+                            onclick="showInfo('Rose', 'Roses are one of the most popular ornamental flowers. They come in many colors, including red, pink, yellow, orange and white.')"
+                        >
+                            Read More →
+                        </button>
+                    </div>
+                </article>
+
+
+                <!-- SUNFLOWER -->
+                <article class="flower-card" data-name="sunflower">
+                    <img
+                        src="https://images.unsplash.com/photo-1597848212624-e530e8e9c6b4?auto=format&fit=crop&w=900&q=85"
+                        alt="Sunflower"
+                    >
+
+                    <div class="flower-info">
+                        <span class="flower-type">Annual Flower</span>
+                        <h3>🌻 Sunflower</h3>
+
+                        <p>
+                            Sunflowers are bright yellow flowers known
+                            for their large flower heads.
+                        </p>
+
+                        <button
+                            class="read-more"
+                            onclick="showInfo('Sunflower', 'Sunflowers are famous for their bright yellow petals and large centers. They generally grow best in sunny locations.')"
+                        >
+                            Read More →
+                        </button>
+                    </div>
+                </article>
+
+
+                <!-- TULIP -->
+                <article class="flower-card" data-name="tulip">
+                    <img
+                        src="https://images.unsplash.com/photo-1520763185298-1b434c919102?auto=format&fit=crop&w=900&q=85"
+                        alt="Tulips"
+                    >
+
+                    <div class="flower-info">
+                        <span class="flower-type">Bulb Flower</span>
+                        <h3>🌷 Tulip</h3>
+
+                        <p>
+                            Tulips are colorful spring flowers famous
+                            for their simple cup-shaped blooms.
+                        </p>
+
+                        <button
+                            class="read-more"
+                            onclick="showInfo('Tulip', 'Tulips are spring-blooming flowers that come in a huge range of colors. They are strongly associated with the Netherlands.')"
+                        >
+                            Read More →
+                        </button>
+                    </div>
+                </article>
+
+
+                <!-- LOTUS -->
+                <article class="flower-card" data-name="lotus">
+                    <img
+                        src="https://images.unsplash.com/photo-1598097653008-9f4e2c6e8e4e?auto=format&fit=crop&w=900&q=85"
+                        alt="Lotus"
+                    >
+
+                    <div class="flower-info">
+                        <span class="flower-type">Aquatic Flower</span>
+                        <h3>🪷 Lotus</h3>
+
+                        <p>
+                            Lotus flowers grow in water and are admired
+                            for their beautiful blooms.
+                        </p>
+
+                        <button
+                            class="read-more"
+                            onclick="showInfo('Lotus', 'Lotus plants grow in ponds and other aquatic environments. Their flowers rise above the water and are culturally significant in many parts of Asia.')"
+                        >
+                            Read More →
+                        </button>
+                    </div>
+                </article>
+
+
+                <!-- JASMINE -->
+                <article class="flower-card" data-name="jasmine">
+                    <img
+                        src="https://images.unsplash.com/photo-1597072689227-8882273e8f6a?auto=format&fit=crop&w=900&q=85"
+                        alt="White flowers"
+                    >
+
+                    <div class="flower-info">
+                        <span class="flower-type">Fragrant Flower</span>
+                        <h3>🌼 Jasmine</h3>
+
+                        <p>
+                            Jasmine is well known for its sweet fragrance
+                            and delicate white flowers.
+                        </p>
+
+                        <button
+                            class="read-more"
+                            onclick="showInfo('Jasmine', 'Jasmine flowers are widely appreciated for their strong and sweet fragrance. Many jasmine species produce small white or pale flowers.')"
+                        >
+                            Read More →
+                        </button>
+                    </div>
+                </article>
+
+
+                <!-- LAVENDER -->
+                <article class="flower-card" data-name="lavender">
+                    <img
+                        src="https://images.unsplash.com/photo-1499002238440-d264edd596ec?auto=format&fit=crop&w=900&q=85"
+                        alt="Lavender"
+                    >
+
+                    <div class="flower-info">
+                        <span class="flower-type">Herbaceous Flower</span>
+                        <h3>💜 Lavender</h3>
+
+                        <p>
+                            Lavender is loved for its purple flowers
+                            and distinctive calming fragrance.
+                        </p>
+
+                        <button
+                            class="read-more"
+                            onclick="showInfo('Lavender', 'Lavender is a fragrant plant with purple flower spikes. It is widely grown in gardens and is also valued for its aroma.')"
+                        >
+                            Read More →
+                        </button>
+                    </div>
+                </article>
+
+
+                <!-- ORCHID -->
+                <article class="flower-card" data-name="orchid">
+                    <img
+                        src="https://images.unsplash.com/photo-1567225591450-06036b3392a6?auto=format&fit=crop&w=900&q=85"
+                        alt="Orchid"
+                    >
+
+                    <div class="flower-info">
+                        <span class="flower-type">Orchid Family</span>
+                        <h3>🌺 Orchid</h3>
+
+                        <p>
+                            Orchids are known for their unusual shapes,
+                            beautiful colors and exotic appearance.
+                        </p>
+
+                        <button
+                            class="read-more"
+                            onclick="showInfo('Orchid', 'Orchids belong to one of the largest families of flowering plants. Their flowers can have remarkable shapes and colors.')"
+                        >
+                            Read More →
+                        </button>
+                    </div>
+                </article>
+
+
+                <!-- DAISY -->
+                <article class="flower-card" data-name="daisy">
+                    <img
+                        src="https://images.unsplash.com/photo-1518709594023-6eab9bab7b23?auto=format&fit=crop&w=900&q=85"
+                        alt="Daisy"
+                    >
+
+                    <div class="flower-info">
+                        <span class="flower-type">Wildflower</span>
+                        <h3>🌼 Daisy</h3>
+
+                        <p>
+                            Daisies are cheerful flowers commonly
+                            recognized by their white petals and yellow centers.
+                        </p>
+
+                        <button
+                            class="read-more"
+                            onclick="showInfo('Daisy', 'Daisies are familiar flowering plants with a central flower head surrounded by petals. They are commonly associated with simplicity and cheerfulness.')"
+                        >
+                            Read More →
+                        </button>
+                    </div>
+                </article>
+
+
+                <!-- CHERRY BLOSSOM -->
+                <article class="flower-card" data-name="cherry blossom">
+                    <img
+                        src="https://images.unsplash.com/photo-1522383225653-ed111181a951?auto=format&fit=crop&w=900&q=85"
+                        alt="Cherry blossoms"
+                    >
+
+                    <div class="flower-info">
+                        <span class="flower-type">Flowering Tree</span>
+                        <h3>🌸 Cherry Blossom</h3>
+
+                        <p>
+                            Cherry blossoms create spectacular displays
+                            of pink and white flowers in spring.
+                        </p>
+
+                        <button
+                            class="read-more"
+                            onclick="showInfo('Cherry Blossom', 'Cherry blossoms are flowers of several species of cherry trees. They are especially celebrated in Japan and are associated with the arrival of spring.')"
+                        >
+                            Read More →
+                        </button>
+                    </div>
+                </article>
+
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- TYPES -->
+    <section class="types-section" id="types">
+
+        <div class="section-title">
+            <h2>Types of Flowers</h2>
+            <p>
+                Flowers can be grouped in different ways based on their
+                characteristics and life cycles.
+            </p>
+        </div>
+
+        <div class="types">
+
+            <div class="type-box">
+                <div class="type-icon">🌹</div>
+                <h3>Annual Flowers</h3>
+                <p>
+                    Complete their life cycle within one growing season.
+                </p>
+            </div>
+
+            <div class="type-box">
+                <div class="type-icon">🌳</div>
+                <h3>Perennial Flowers</h3>
+                <p>
+                    Live for multiple years and can bloom repeatedly.
+                </p>
+            </div>
+
+            <div class="type-box">
+                <div class="type-icon">🌷</div>
+                <h3>Bulb Flowers</h3>
+                <p>
+                    Grow from underground bulbs, such as tulips and lilies.
+                </p>
+            </div>
+
+            <div class="type-box">
+                <div class="type-icon">🪷</div>
+                <h3>Aquatic Flowers</h3>
+                <p>
+                    Grow in or around water, such as lotus and water lilies.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- FACTS -->
+    <section id="facts">
+
+        <div class="section-title">
+            <h2>Interesting Flower Facts</h2>
+            <p>
+                A few fascinating things about the world of flowers.
+            </p>
+        </div>
+
+        <div class="facts">
+
+            <div class="fact">
+                <h3>🌎</h3>
+                <p>
+                    Flowering plants are found across almost every
+                    terrestrial environment.
+                </p>
+            </div>
+
+            <div class="fact">
+                <h3>🐝</h3>
+                <p>
+                    Many flowers attract pollinators with colors,
+                    scents and nectar.
+                </p>
+            </div>
+
+            <div class="fact">
+                <h3>🌈</h3>
+                <p>
+                    Flowers come in an enormous variety of shapes,
+                    colors and sizes.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- QUOTE -->
+    <section class="quote">
+
+        <h2>
+            "Flowers are the music of the ground.
+            From earth's lips spoken without sound."
+        </h2>
+
+        <br>
+
+        <a href="#home" class="btn">Back to Top ↑</a>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer>
+
+        <h2>Bloom & Blossom 🌸</h2>
+
+        <p>
+            A small digital garden celebrating the beauty of flowers.
+        </p>
+
+        <p style="margin-top:15px;">
+            © 2026 Bloom & Blossom. Made with ❤️ and 🌷
+        </p>
+
+    </footer>
+
+
+    <!-- MODAL -->
+    <div class="modal" id="flowerModal">
+
+        <div class="modal-content">
+
+            <span class="close" onclick="closeModal()">&times;</span>
+
+            <h2 id="modalTitle"></h2>
+
+            <p id="modalText"></p>
+
+            <br>
+
+            <button class="btn" onclick="closeModal()">
+                Close
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- JAVASCRIPT -->
+    <script>
+
+        // SEARCH FLOWERS
+        function searchFlowers() {
+
+            const input =
+                document.getElementById("searchInput")
+                .value
+                .toLowerCase()
+                .trim();
+
+            const cards =
+                document.querySelectorAll(".flower-card");
+
+            cards.forEach(card => {
+
+                const name =
+                    card.dataset.name.toLowerCase();
+
+                const content =
+                    card.innerText.toLowerCase();
+
+                if (
+                    name.includes(input) ||
+                    content.includes(input)
+                ) {
+                    card.style.display = "block";
+                } else {
+                    card.style.display = "none";
+                }
+
+            });
+        }
+
+
+        // OPEN MODAL
+        function showInfo(title, text) {
+
+            document.getElementById("modalTitle").innerText = title;
+
+            document.getElementById("modalText").innerText = text;
+
+            document.getElementById("flowerModal").style.display = "flex";
+
+            document.body.style.overflow = "hidden";
+        }
+
+
+        // CLOSE MODAL
+        function closeModal() {
+
+            document.getElementById("flowerModal").style.display = "none";
+
+            document.body.style.overflow = "auto";
+        }
+
+
+        // CLOSE MODAL WHEN CLICKING OUTSIDE
+        window.onclick = function(event) {
+
+            const modal =
+                document.getElementById("flowerModal");
+
+            if (event.target === modal) {
+                closeModal();
+            }
+
+        };
+
+
+        // DARK / LIGHT MODE
+        function toggleTheme() {
+
+            document.body.classList.toggle("dark");
+
+            const button =
+                document.getElementById("themeButton");
+
+            if (document.body.classList.contains("dark")) {
+                button.innerText = "☀️";
+            } else {
+                button.innerText = "🌙";
+            }
+
+        }
+
+
+        // ESCAPE KEY CLOSES MODAL
+        document.addEventListener("keydown", function(event) {
+
+            if (event.key === "Escape") {
+                closeModal();
+            }
+
+        });
+
+
+        // SIMPLE SCROLL REVEAL
+        const observer =
+            new IntersectionObserver(
+                entries => {
+
+                    entries.forEach(entry => {
+
+                        if (entry.isIntersecting) {
+
+                            entry.target.style.opacity = "1";
+
+                            entry.target.style.transform =
+                                "translateY(0)";
+
+                        }
+
+                    });
+
+                },
+                {
+                    threshold: 0.1
+                }
+            );
+
+
+        document.querySelectorAll(
+            ".flower-card, .type-box, .fact, .about"
+        ).forEach(element => {
+
+            element.style.opacity = "0";
+
+            element.style.transform =
+                "translateY(30px)";
+
+            element.style.transition =
+                "opacity .7s ease, transform .7s ease";
+
+            observer.observe(element);
+
+        });
+
+    </script>
+
+</body>
+</html>

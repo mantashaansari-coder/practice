@@ -1,0 +1,35 @@
+list only the ssh related process 
+how to chekc if only port 80 is allowrd or not 
+find the file that end from the .log 
+get the total count of "root" in /etc/passwd and /etc/group file 
+store the only the closed session from var/log/auth.log into failed.log\
+
+calculator and 18 or not 
+ 
+
+
+
+crontab 
+bash script 
+error  -x -e  $? , $# , $1 $2  $@
+
+bash script 
+for loop and function 
+
+for system checks 
+for back ups 
+for deplyments 
+log clean up 
+tar if got time 
+
+aws 
+
+vpc theory and auto vpc creation 
+add one proejct for , budget 
+one end to end project 
+
+next lecture bash script 
+fully focused on it
+tar 
+ 
+

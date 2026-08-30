@@ -1,0 +1,32 @@
+kubernetes 
+arch , pods deployment, service replicasets 
+helm charts 
+ecs and EKS 
+An EKS cluster is not scaling up properly.
+
+
+terrafrom 
+state locking 
+ output , variable , providers 
+workspcae state lock theory , drift example tfvars 
+creation of s3, vpc, ec2 using loud formation  
+how to do roll back in cloudformation 
+
+
+ansible 
+what is ansible 
+playbook inventry static  and dynamic invenrtory modules 
+explain role usabilty and variables in depth jinja  
+launch an ec2 and s3 instance using ansible and sg as well  
+definer region in aws 
+
+monitoring 
+what is monitoring , grafana prometheus 
+promethues server and architecture 
+scrapping metrics 
+integrate the promethesu and grafana 
+
+cloud trail and cloud watch 
+alram , metrics , 
+what is ELK 
+theory only just one practical 
